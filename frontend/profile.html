@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile — SOCIAL</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <header id="navbar-root"></header>
+
+  <main class="page-container">
+    <!-- Profile Header Card -->
+    <section class="card profile-header-card">
+      <div class="profile-cover"></div>
+      <div class="profile-header-body">
+        <div class="profile-avatar-row">
+          <div class="profile-avatar-box">
+            <div id="profile-avatar" class="avatar avatar-xl">?</div>
+            <label
+              id="avatar-upload-label"
+              for="avatar-file-input"
+              class="avatar-upload-btn hidden"
+              title="Upload new avatar"
+            >
+              &#9998;
+              <input id="avatar-file-input" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+
+          <div id="profile-action-area"></div>
+        </div>
+
+        <div class="profile-name-row">
+          <h1 id="profile-full-name">Loading...</h1>
+          <span id="profile-username-badge" class="badge badge-neutral"></span>
+          <span id="profile-admin-badge" class="badge badge-primary hidden">Administrator</span>
+        </div>
+
+        <p id="profile-headline" class="profile-headline"></p>
+        <p id="profile-bio" class="profile-bio"></p>
+
+        <div class="profile-meta-pills">
+          <span id="profile-email"></span>
+          <span>&bull;</span>
+          <span id="profile-joined"></span>
+          <span>&bull;</span>
+          <button type="button" id="show-followers-btn" class="profile-stat-btn">
+            <strong id="profile-followers-count">0</strong> Followers
+          </button>
+          <button type="button" id="show-following-btn" class="profile-stat-btn">
+            <strong id="profile-following-count">0</strong> Following
+          </button>
+          <span><strong id="profile-posts-count">0</strong> Posts</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="profile-grid">
+      <aside class="card">
+        <div class="card-header">
+          <h3 class="card-title">About</h3>
+        </div>
+        <div class="card-body">
+          <div class="form-group">
+            <span class="form-label">Department</span>
+            <span id="about-department" style="color: var(--text-secondary); font-size: 0.9rem;">-</span>
+          </div>
+          <div class="form-group">
+            <span class="form-label">Role / Title</span>
+            <span id="about-title" style="color: var(--text-secondary); font-size: 0.9rem;">-</span>
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <span class="form-label">Account Status</span>
+            <span id="about-status"></span>
+          </div>
+        </div>
+      </aside>
+
+      <section>
+        <div id="profile-posts-container"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Edit Profile Modal -->
+  <div id="edit-profile-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Edit Profile</h3>
+        <button type="button" id="close-edit-modal" class="btn btn-ghost btn-sm">&times;</button>
+      </div>
+      <form id="edit-profile-form" class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="edit-full-name">Full Name</label>
+          <input id="edit-full-name" type="text" class="form-input" required minlength="2" maxlength="120" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="edit-department">Department</label>
+          <input id="edit-department" type="text" class="form-input" required maxlength="100" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="edit-job-title">Job Title</label>
+          <input id="edit-job-title" type="text" class="form-input" required maxlength="100" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="edit-bio">Bio</label>
+          <textarea id="edit-bio" class="form-textarea" maxlength="500" placeholder="Tell colleagues what you work on..."></textarea>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px;">
+          <button type="button" id="cancel-edit-modal" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Connections Modal (Followers / Following) -->
+  <div id="connections-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="connections-modal-title" class="modal-title">Connections</h3>
+        <button type="button" id="close-connections-modal" class="btn btn-ghost btn-sm">&times;</button>
+      </div>
+      <div id="connections-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

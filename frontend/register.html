@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — SOCIAL</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+  <main class="auth-page">
+    <section class="auth-hero">
+      <div class="auth-hero-brand">
+        <span class="brand-mark">S</span>
+        <span>SOCIAL</span>
+      </div>
+
+      <div class="auth-hero-content">
+        <span class="auth-hero-pill">Join Your Organization</span>
+        <h1>Your professional hub for internal collaboration.</h1>
+        <p>
+          Create your employee profile in seconds to follow colleagues across departments,
+          celebrate milestones, and stay informed with everything happening internally.
+        </p>
+
+        <div class="auth-highlights">
+          <div class="auth-highlight-item">
+            <span>&#10003;</span>
+            <span>Discover colleagues by department and role</span>
+          </div>
+          <div class="auth-highlight-item">
+            <span>&#10003;</span>
+            <span>Post updates, images, likes, and threaded comments</span>
+          </div>
+          <div class="auth-highlight-item">
+            <span>&#10003;</span>
+            <span>Real-time activity notifications across your network</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-hero-footer">
+        SOCIAL Internal Communication Platform
+      </div>
+    </section>
+
+    <section class="auth-form-panel">
+      <div class="auth-card">
+        <div class="auth-card-header">
+          <h2>Create your account</h2>
+          <p>Set up your profile to join SOCIAL.</p>
+        </div>
+
+        <div id="register-error" class="alert alert-error hidden"></div>
+
+        <form id="register-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="full_name">Full Name</label>
+            <input
+              id="full_name"
+              name="full_name"
+              type="text"
+              class="form-input"
+              placeholder="Alex Morgan"
+              required
+              minlength="2"
+            />
+          </div>
+
+          <div class="auth-form-row">
+            <div class="form-group">
+              <label class="form-label" for="username">Username</label>
+              <input
+                id="username"
+                name="username"
+                type="text"
+                class="form-input"
+                placeholder="alex.morgan"
+                required
+                minlength="3"
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="email">Work Email</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                class="form-input"
+                placeholder="alex@company.com"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="auth-form-row">
+            <div class="form-group">
+              <label class="form-label" for="department">Department</label>
+              <input
+                id="department"
+                name="department"
+                type="text"
+                class="form-input"
+                placeholder="Engineering"
+                value="Engineering"
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="job_title">Job Title</label>
+              <input
+                id="job_title"
+                name="job_title"
+                type="text"
+                class="form-input"
+                placeholder="Software Engineer"
+                value="Team Member"
+              />
+            </div>
+          </div>
+
+          <div class="auth-form-row">
+            <div class="form-group">
+              <label class="form-label" for="reg_password">Password</label>
+              <div class="password-wrap">
+                <input
+                  id="reg_password"
+                  name="password"
+                  type="password"
+                  class="form-input"
+                  placeholder="Min. 6 characters"
+                  required
+                  minlength="6"
+                />
+                <button type="button" class="password-toggle" data-toggle-password="reg_password">Show</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="confirm_password">Confirm Password</label>
+              <input
+                id="confirm_password"
+                name="confirm_password"
+                type="password"
+                class="form-input"
+                placeholder="Repeat password"
+                required
+                minlength="6"
+              />
+            </div>
+          </div>
+
+          <button id="register-submit-btn" type="submit" class="btn btn-primary auth-submit-btn">
+            Create Account
+          </button>
+        </form>
+
+        <div class="auth-switch">
+          Already have an account? <a href="login.html">Sign in</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

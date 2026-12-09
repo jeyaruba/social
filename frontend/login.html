@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — SOCIAL</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+
+<body>
+  <main class="auth-page">
+    <section class="auth-hero">
+      <div class="auth-hero-brand">
+        <span class="brand-mark">S</span>
+        <span>SOCIAL</span>
+      </div>
+
+      <div class="auth-hero-content">
+        <span class="auth-hero-pill">Internal Social Network</span>
+        <h1>Connect teams, share updates, and build culture together.</h1>
+        <p>
+          SOCIAL brings your entire organization into one focused workspace for announcements,
+          team wins, colleague discovery, and real-time discussions.
+        </p>
+
+        <div class="auth-highlights">
+          <div class="auth-highlight-item">
+            <span>&#10003;</span>
+            <span>Company-wide and following-only news feeds</span>
+          </div>
+          <div class="auth-highlight-item">
+            <span>&#10003;</span>
+            <span>Rich employee profiles, directory search, and colleague network</span>
+          </div>
+          <div class="auth-highlight-item">
+            <span>&#10003;</span>
+            <span>Instant notifications and role-based administration tools</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-hero-footer">
+        SOCIAL Internal Communication Platform &bull; Secure Session Authentication
+      </div>
+    </section>
+
+    <section class="auth-form-panel">
+      <div class="auth-card">
+        <div class="auth-card-header">
+          <h2>Welcome back</h2>
+          <p>Sign in with your corporate username or email address.</p>
+        </div>
+
+        <div id="login-error" class="alert alert-error hidden"></div>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="identifier">Username or Email</label>
+            <input id="identifier" name="identifier" type="text" class="form-input"
+              placeholder="e.g. alex.morgan or alex@company.com" required autocomplete="username" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <div class="password-wrap">
+              <input id="password" name="password" type="password" class="form-input" placeholder="Enter your password"
+                required autocomplete="current-password" />
+              <button type="button" class="password-toggle" data-toggle-password="password">Show</button>
+            </div>
+          </div>
+
+          <button id="login-submit-btn" type="submit" class="btn btn-primary auth-submit-btn">
+            Sign In to SOCIAL
+          </button>
+        </form>
+
+        <div class="auth-switch">
+          New to your team's workspace? <a href="register.html">Create an account</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+
+</html>

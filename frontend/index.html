@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feed — SOCIAL</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <header id="navbar-root"></header>
+
+  <main class="page-container">
+    <div class="feed-layout">
+      <!-- Left Sidebar -->
+      <aside class="sticky-sidebar">
+        <section class="card" id="mini-profile-card">
+          <div class="mini-profile-banner"></div>
+          <div class="mini-profile-content">
+            <div id="mini-avatar" class="avatar avatar-lg">?</div>
+            <h2 id="mini-name" class="mini-profile-name">Loading...</h2>
+            <p id="mini-title" class="mini-profile-role"></p>
+            <p id="mini-dept" class="mini-profile-dept"></p>
+            <div class="mini-profile-stats">
+              <div class="stat-box">
+                <strong id="mini-posts-count">0</strong>
+                <span>Posts</span>
+              </div>
+              <div class="stat-box">
+                <strong id="mini-followers-count">0</strong>
+                <span>Followers</span>
+              </div>
+              <div class="stat-box">
+                <strong id="mini-following-count">0</strong>
+                <span>Following</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <nav class="card sidebar-nav-card" aria-label="Workspace navigation">
+          <a href="index.html" class="sidebar-nav-item active">Home Feed</a>
+          <a href="profile.html" class="sidebar-nav-item">My Profile</a>
+          <a href="admin.html" id="sidebar-admin-link" class="sidebar-nav-item hidden">Admin Dashboard</a>
+        </nav>
+      </aside>
+
+      <!-- Main Feed Column -->
+      <section>
+        <!-- Create Post Composer -->
+        <div class="card composer-card">
+          <form id="create-post-form">
+            <div class="composer-top">
+              <div id="composer-avatar" class="avatar avatar-md">?</div>
+              <textarea
+                id="post-content-input"
+                class="composer-textarea"
+                placeholder="Share an update, milestone, or question with your team..."
+                maxlength="3000"
+                required
+              ></textarea>
+            </div>
+
+            <div id="composer-image-preview" class="composer-preview hidden">
+              <img id="composer-preview-img" src="" alt="Selected attachment preview" />
+              <button type="button" id="composer-remove-img-btn" class="composer-remove-img" title="Remove image">
+                &times;
+              </button>
+            </div>
+
+            <div class="composer-actions">
+              <label class="upload-label" for="post-image-input">
+                <span>&#128247;</span>
+                <span>Attach Photo</span>
+                <input id="post-image-input" type="file" accept="image/*" class="hidden" />
+              </label>
+
+              <button id="publish-post-btn" type="submit" class="btn btn-primary">
+                Post Update
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Feed Scope Toggle -->
+        <div class="feed-tabs">
+          <div class="feed-tab-group">
+            <button type="button" class="feed-tab-btn active" data-feed-scope="all">All Company</button>
+            <button type="button" class="feed-tab-btn" data-feed-scope="following">Following</button>
+          </div>
+          <button type="button" id="refresh-feed-btn" class="btn btn-ghost btn-sm">Refresh</button>
+        </div>
+
+        <!-- Posts Container -->
+        <div id="feed-posts-container"></div>
+
+        <div id="load-more-wrap" class="hidden" style="text-align: center; margin-top: 12px;">
+          <button id="load-more-btn" type="button" class="btn btn-secondary">Load More Posts</button>
+        </div>
+      </section>
+
+      <!-- Right Sidebar -->
+      <aside class="sticky-sidebar feed-right-col">
+        <section class="card">
+          <div class="card-header">
+            <h3 class="card-title">People to Follow</h3>
+          </div>
+          <div class="card-body" id="suggested-users-list">
+            <p class="person-sub">Loading suggestions...</p>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h3 class="card-title">Colleague Directory</h3>
+          </div>
+          <div class="card-body">
+            <div class="form-group" style="margin-bottom: 12px;">
+              <input
+                id="directory-search-input"
+                type="search"
+                class="form-input"
+                placeholder="Filter by name or department..."
+              />
+            </div>
+            <div id="directory-results-list">
+              <p class="person-sub">Loading directory...</p>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/feed.js"></script>
+</body>
+</html>

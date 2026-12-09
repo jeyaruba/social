@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — SOCIAL</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <header id="navbar-root"></header>
+
+  <main class="page-container">
+    <div id="admin-access-denied" class="card hidden">
+      <div class="empty-state">
+        <h3>Administrator Access Required</h3>
+        <p>You do not have permission to view the Admin Dashboard.</p>
+        <div style="margin-top: 16px;">
+          <a href="index.html" class="btn btn-primary">Return to News Feed</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="admin-dashboard-content" class="hidden">
+      <div class="admin-header">
+        <div>
+          <h1>Admin Dashboard</h1>
+          <p>Monitor platform activity, manage user roles, and moderate content across SOCIAL.</p>
+        </div>
+        <button id="admin-refresh-btn" type="button" class="btn btn-secondary">Refresh Data</button>
+      </div>
+
+      <!-- KPI Cards -->
+      <section class="stats-grid">
+        <div class="card kpi-card">
+          <div class="kpi-label">Total Users</div>
+          <div id="stat-total-users" class="kpi-value">0</div>
+        </div>
+        <div class="card kpi-card">
+          <div class="kpi-label">Active Users</div>
+          <div id="stat-active-users" class="kpi-value">0</div>
+        </div>
+        <div class="card kpi-card">
+          <div class="kpi-label">Admins</div>
+          <div id="stat-admin-users" class="kpi-value">0</div>
+        </div>
+        <div class="card kpi-card">
+          <div class="kpi-label">Total Posts</div>
+          <div id="stat-total-posts" class="kpi-value">0</div>
+        </div>
+        <div class="card kpi-card">
+          <div class="kpi-label">Comments</div>
+          <div id="stat-total-comments" class="kpi-value">0</div>
+        </div>
+        <div class="card kpi-card">
+          <div class="kpi-label">Likes</div>
+          <div id="stat-total-likes" class="kpi-value">0</div>
+        </div>
+      </section>
+
+      <!-- Admin Section Tabs -->
+      <div class="feed-tabs">
+        <div class="feed-tab-group">
+          <button type="button" class="feed-tab-btn active" data-admin-tab="users">User Management</button>
+          <button type="button" class="feed-tab-btn" data-admin-tab="posts">Post Moderation</button>
+        </div>
+      </div>
+
+      <!-- Users Management Table -->
+      <section id="admin-users-panel" class="card">
+        <div class="card-header">
+          <h3 class="card-title">Registered Members</h3>
+          <input
+            id="admin-user-search"
+            type="search"
+            class="form-input"
+            style="max-width: 280px;"
+            placeholder="Search users..."
+          />
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Member</th>
+                <th>Email</th>
+                <th>Department / Title</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-users-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Post Moderation Table -->
+      <section id="admin-posts-panel" class="card hidden">
+        <div class="card-header">
+          <h3 class="card-title">Recent Posts Moderation</h3>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Author</th>
+                <th>Content</th>
+                <th>Engagement</th>
+                <th>Posted</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="admin-posts-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
